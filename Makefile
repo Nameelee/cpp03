@@ -5,7 +5,7 @@ CXX = clang++
 
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRCS = Phonebook.cpp main.cpp Contact.cpp 
+SRCS = ClapTrap.cpp main.cpp 
 
 OBJS = $(SRCS:.cpp=.o)
 

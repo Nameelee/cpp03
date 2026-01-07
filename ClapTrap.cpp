@@ -10,12 +10,9 @@ ClapTrap::ClapTrap(std::string name)
     std::cout << "ClapTrap " << _name << " Constructor called" <<std::endl;
 }  
 
-ClapTrap::ClapTrap(const ClapTrap &copy) {
-    this->_name = copy._name;
-    this->_hitPoint = copy._hitPoint;
-    this->_energyPoint = copy._energyPoint;
-    this->_attackDamage = copy._attackDamage;
-    std::cout << "ClapTrap Copy of " << _name << " Construcctor called" <<std::endl;
+ClapTrap::ClapTrap(const ClapTrap &copy) 
+    : _name(copy._name), _hitPoint(copy._hitPoint), _energyPoint(copy._energyPoint), _attackDamage(copy._attackDamage) {
+    std::cout << "ClapTrap Copy of " << _name << " Constructor called" <<std::endl;
 }
 
 ClapTrap& ClapTrap::operator=(const ClapTrap &assign) {
@@ -31,7 +28,7 @@ ClapTrap& ClapTrap::operator=(const ClapTrap &assign) {
 }
 
 ClapTrap::~ClapTrap() {
-    std::cout << "Destructor called" << std::endl;
+    std::cout << "ClapTrap " << _name << " Destructor called" << std::endl;
 }
 
 void ClapTrap::takeDamage(unsigned int amount) {
