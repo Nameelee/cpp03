@@ -17,6 +17,8 @@ int main(void)
     b.attack("Aunti Gladys");
     b.beRepaired(5);
 
+    std::cout << "\n+++ Testing Energy Consumption +++\n" << std::endl;
+
     ClapTrap d("Energy Tester");
 
     for (int i = 0; i < 12; i++) {
