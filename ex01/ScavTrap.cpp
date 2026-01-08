@@ -21,11 +21,6 @@ ScavTrap::ScavTrap(std::string name) : ClapTrap(name)
 
 ScavTrap::ScavTrap(const ScavTrap &copy) : ClapTrap(copy)
 {
-    this->_name = copy._name;
-    this->_hitPoint = copy._hitPoint;
-    this->_energyPoint = copy._energyPoint;
-    this->_attackDamage = copy._attackDamage;
-
     std::cout << "ScavTrap Copy of " << _name << " Constructor called" <<std::endl;
 }
 
@@ -57,6 +52,10 @@ void ScavTrap::attack(const std::string& target)
 
 void ScavTrap::guardGate()
 {
-    std::cout << " I guarded the port " << std::endl;
+    if (this->_energyPoint == 0 || this->_hitPoint == 0) {
+        std::cout << "ScavTrap " << _name << " is too tired/dead to switch modes." << std::endl;
+        return;
+    }
+    std::cout << "ScavTrap " << _name << " is now Gate keeper mode." << std::endl;
 } 
 
